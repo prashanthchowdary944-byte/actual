@@ -33,7 +33,7 @@ export type SyncedPrefs = Partial<
     | `show-extra-balances-${string}`
     | `hide-cleared-${string}`
     | `hide-reconciled-${string}`
-    | `sync-transfer-date-${string}`
+    | 'sync-transfer-date'
     // TODO: pull from src/components/modals/ImportTransactions.js
     | `parse-date-${string}-${'csv' | 'qif'}`
     | `import-reimport-deleted-${string}`
