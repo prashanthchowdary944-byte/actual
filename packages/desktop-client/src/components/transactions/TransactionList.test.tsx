@@ -101,7 +101,7 @@ const baseProps: ComponentProps<typeof TransactionList> = {
 
 describe('TransactionList - convert to schedule prompt respect', () => {
   beforeEach(() => {
-    vi.resetAllMocks();
+    vi.clearAllMocks();
     // Ensure synced prefs have sensible defaults for the test environment
     (
       vi.mocked(useSyncedPref) as unknown as {

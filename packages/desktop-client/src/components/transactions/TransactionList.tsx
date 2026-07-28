@@ -364,8 +364,7 @@ export function TransactionList({
       // If user has disabled the prompt globally, skip showing the modal and
       // run the cancel path (keep as transaction) by default.
       if (!showConvertPrompt) {
-        void onCancel();
-        onRefetch();
+        void onCancel().then(() => onRefetch());
         return;
       }
 
