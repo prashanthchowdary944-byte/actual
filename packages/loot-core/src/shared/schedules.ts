@@ -8,11 +8,13 @@ import type { RuleConditionEntity, ScheduleEntity } from '#types/models';
 import * as monthUtils from './months';
 import { q } from './query';
 
+export const DEFAULT_UPCOMING_SCHEDULE_DAYS = '7';
+
 export function getStatus(
   nextDate: string,
   completed: boolean,
   hasTrans: boolean,
-  upcomingLength: string = '7',
+  upcomingLength: string = DEFAULT_UPCOMING_SCHEDULE_DAYS,
 ) {
   const upcomingDays = getUpcomingDays(upcomingLength);
   const today = monthUtils.currentDay();
@@ -298,7 +300,7 @@ export function getScheduledAmount(
 }
 
 export function getUpcomingDays(
-  upcomingLength = '7',
+  upcomingLength = DEFAULT_UPCOMING_SCHEDULE_DAYS,
   today = monthUtils.currentDay(), // for testability
 ): number {
   const month = monthUtils.getMonth(today);

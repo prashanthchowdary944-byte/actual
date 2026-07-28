@@ -5,6 +5,7 @@ import { Button } from '@actual-app/components/button';
 import { Paragraph } from '@actual-app/components/paragraph';
 import { Select } from '@actual-app/components/select';
 import { View } from '@actual-app/components/view';
+import { DEFAULT_UPCOMING_SCHEDULE_DAYS } from '@actual-app/core/shared/schedules';
 import type { SyncedPrefs } from '@actual-app/core/types/prefs';
 
 import { Modal, ModalCloseButton, ModalHeader } from '#components/common/Modal';
@@ -49,7 +50,7 @@ export function UpcomingLength() {
 
   const { upcomingLengthOptions } = useUpcomingLengthOptions();
 
-  const upcomingLength = _upcomingLength || '7';
+  const upcomingLength = _upcomingLength || DEFAULT_UPCOMING_SCHEDULE_DAYS;
 
   const [tempUpcomingLength, setTempUpcomingLength] = useState(upcomingLength);
   const [useCustomLength, setUseCustomLength] = useState(
@@ -91,7 +92,7 @@ export function UpcomingLength() {
           <View>
             <Select
               options={upcomingLengthOptions.map(x => [
-                x.value || '7',
+                x.value || DEFAULT_UPCOMING_SCHEDULE_DAYS,
                 x.label,
               ])}
               value={
