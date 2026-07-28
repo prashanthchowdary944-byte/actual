@@ -58,7 +58,7 @@ Changing the upcoming length only affects how schedules are displayed in your le
 
 When you add a future-dated transaction, Actual can offer to convert it into a single-time schedule to more clearly indicate that it's happening in the future. You can control this behavior in settings.
 
-![Convert to schedule prompt](/img/convert-to-schedule.webp)
+![Convert to schedule prompt](/img/schedules/convert-to-schedule.webp)
 
 ## Creating a Schedule
 
