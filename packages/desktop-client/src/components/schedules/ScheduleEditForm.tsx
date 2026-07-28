@@ -13,6 +13,7 @@ import { Text } from '@actual-app/components/text';
 import { theme } from '@actual-app/components/theme';
 import { View } from '@actual-app/components/view';
 import * as monthUtils from '@actual-app/core/shared/months';
+import { UPCOMING_LENGTH_PRESET_OPTIONS } from '@actual-app/core/shared/schedules';
 import type {
   RecurConfig,
   ScheduleEntity,
@@ -330,10 +331,11 @@ export function ScheduleEditForm({
               htmlFor="upcoming-length-field"
             />
             {(() => {
-              const presetValues = ['1', '7', '14', 'oneMonth', 'currentMonth'];
               const isPreset =
                 fields.custom_upcoming_length != null &&
-                presetValues.includes(fields.custom_upcoming_length);
+                UPCOMING_LENGTH_PRESET_OPTIONS.some(
+                  o => o.value === fields.custom_upcoming_length,
+                );
               const isCustomValue =
                 fields.custom_upcoming_length != null && !isPreset;
               const isValidCustomFormat =
@@ -352,11 +354,10 @@ export function ScheduleEditForm({
                     id="upcoming-length-field"
                     options={[
                       ['', t('Use global default')],
-                      ['1', t('1 day')],
-                      ['7', t('1 week')],
-                      ['14', t('2 weeks')],
-                      ['oneMonth', t('1 month')],
-                      ['currentMonth', t('End of the current month')],
+                      ...UPCOMING_LENGTH_PRESET_OPTIONS.map(o => [
+                        o.value,
+                        t(o.labelKey),
+                      ]),
                       ['custom', t('Custom length')],
                     ]}
                     value={

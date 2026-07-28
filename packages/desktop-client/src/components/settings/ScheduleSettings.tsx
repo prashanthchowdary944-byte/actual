@@ -4,7 +4,11 @@ import { Trans, useTranslation } from 'react-i18next';
 import { Select } from '@actual-app/components/select';
 import { Text } from '@actual-app/components/text';
 import { View } from '@actual-app/components/view';
-import { DEFAULT_UPCOMING_SCHEDULE_DAYS } from '@actual-app/core/shared/schedules';
+import {
+  DEFAULT_UPCOMING_SCHEDULE_DAYS,
+  isCustomUpcomingLength,
+  UPCOMING_LENGTH_PRESET_OPTIONS,
+} from '@actual-app/core/shared/schedules';
 import type { SyncedPrefs } from '@actual-app/core/types/prefs';
 import { css } from '@emotion/css';
 
@@ -19,26 +23,18 @@ import { Setting } from './UI';
 function useUpcomingLengthOptions() {
   const { t } = useTranslation();
 
-  const upcomingLengthOptions: {
-    value: SyncedPrefs['upcomingScheduledTransactionLength'];
-    label: string;
-  }[] = [
-    { value: '1', label: t('1 day') },
-    { value: '7', label: t('1 week') },
-    { value: '14', label: t('2 weeks') },
-    { value: 'oneMonth', label: t('1 month') },
-    { value: 'currentMonth', label: t('End of the current month') },
-    { value: 'custom', label: t('Custom length') },
-  ];
+  const upcomingLengthOptions = UPCOMING_LENGTH_PRESET_OPTIONS.map(o => ({
+    value: o.value as SyncedPrefs['upcomingScheduledTransactionLength'],
+    label: t(o.labelKey),
+  }));
+
+  upcomingLengthOptions.push({ value: 'custom', label: t('Custom length') });
 
   return { upcomingLengthOptions };
 }
 
 function nonCustomUpcomingLengthValues(value: string) {
-  return (
-    ['1', '7', '14', 'oneMonth', 'currentMonth'].findIndex(x => x === value) ===
-    -1
-  );
+  return isCustomUpcomingLength(value);
 }
 
 export function ScheduleSettings() {
