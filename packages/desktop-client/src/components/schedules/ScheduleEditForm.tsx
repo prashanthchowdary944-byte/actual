@@ -6,6 +6,7 @@ import { Button } from '@actual-app/components/button';
 import { useResponsive } from '@actual-app/components/hooks/useResponsive';
 import { InitialFocus } from '@actual-app/components/initial-focus';
 import { Input } from '@actual-app/components/input';
+import type { Menu } from '@actual-app/components/menu';
 import { Select } from '@actual-app/components/select';
 import { SpaceBetween } from '@actual-app/components/space-between';
 import { styles } from '@actual-app/components/styles';
@@ -348,18 +349,21 @@ export function ScheduleEditForm({
                   ? fields.custom_upcoming_length
                   : '1-day';
 
+              const options: Array<
+                readonly [string, string] | typeof Menu.line
+              > = [
+                ['', t('Use global default')] as [string, string],
+                ...UPCOMING_LENGTH_PRESET_OPTIONS.map(
+                  o => [o.value, t(o.labelKey)] as [string, string],
+                ),
+                ['custom', t('Custom length')] as [string, string],
+              ];
+
               return (
                 <>
                   <Select
                     id="upcoming-length-field"
-                    options={[
-                      ['', t('Use global default')],
-                      ...UPCOMING_LENGTH_PRESET_OPTIONS.map(o => [
-                        o.value,
-                        t(o.labelKey),
-                      ]),
-                      ['custom', t('Custom length')],
-                    ]}
+                    options={options}
                     value={
                       fields.custom_upcoming_length == null
                         ? ''

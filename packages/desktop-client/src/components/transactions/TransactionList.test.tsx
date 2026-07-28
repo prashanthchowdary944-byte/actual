@@ -1,15 +1,17 @@
+import { createElement, createRef } from 'react';
 import type { ComponentProps } from 'react';
-import { createElement } from 'react';
 import { MemoryRouter } from 'react-router';
 
 import { send } from '@actual-app/core/platform/client/connection';
 import type {
   AccountEntity,
   CategoryEntity,
+  TransactionEntity,
 } from '@actual-app/core/types/models';
 import { render, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
+import type { TableHandleRef } from '#components/table';
 import { useGlobalPref } from '#hooks/useGlobalPref';
 import { useSyncedPref } from '#hooks/useSyncedPref';
 import { TestProviders } from '#mocks';
@@ -58,7 +60,7 @@ const noop = vi.fn();
 
 const baseProps: ComponentProps<typeof TransactionList> = {
   account: {} as AccountEntity,
-  tableRef: null,
+  tableRef: createRef<TableHandleRef<TransactionEntity> | null>(),
   transactions: [],
   allTransactions: [],
   loadMoreTransactions: noop,
