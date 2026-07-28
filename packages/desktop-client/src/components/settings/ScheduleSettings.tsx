@@ -37,6 +37,32 @@ function nonCustomUpcomingLengthValues(value: string) {
   return isCustomUpcomingLength(value);
 }
 
+function PersistCustomUpcomingLength({
+  tempValue,
+  upcomingLength,
+  setUpcomingLength,
+}: {
+  tempValue: string;
+  upcomingLength: string;
+  setUpcomingLength: (v: string) => void;
+}) {
+  // Debounce saves to avoid persisting on every render-driven change.
+  useEffect(() => {
+    // Only save when the temp value is a valid custom format and differs
+    // from the currently-synced upcomingLength.
+    if (!/^[1-9]\d*-(day|week|month|year)$/.test(tempValue)) return;
+    if (tempValue === upcomingLength) return;
+
+    const timeout = setTimeout(() => {
+      setUpcomingLength(tempValue);
+    }, 700);
+
+    return () => clearTimeout(timeout);
+  }, [tempValue, upcomingLength, setUpcomingLength]);
+
+  return null;
+}
+
 export function ScheduleSettings() {
   const [_upcomingLength, setUpcomingLength] = useSyncedPref(
     'upcomingScheduledTransactionLength',
@@ -146,10 +172,22 @@ export function ScheduleSettings() {
               <CustomUpcomingLength
                 inline
                 onChange={newVal => {
+                  // Only update the local temp value here. Persisting to the
+                  // synced preference is handled by a debounced effect below to
+                  // avoid repeated saves on every keystroke and to prevent
+                  // overwriting externally-synced changes while the user types.
                   setTempUpcomingLength(newVal);
-                  setUpcomingLength(newVal);
                 }}
                 tempValue={tempUpcomingLength}
+              />
+            )}
+
+            {/* Persist custom upcoming length after the user stops typing. */}
+            {useCustomLength && (
+              <PersistCustomUpcomingLength
+                tempValue={tempUpcomingLength}
+                upcomingLength={upcomingLength}
+                setUpcomingLength={setUpcomingLength}
               />
             )}
           </div>
