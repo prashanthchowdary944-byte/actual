@@ -35,9 +35,12 @@ ENV NODE_OPTIONS=--max_old_space_size=8192
 # lage's task hasher invokes `git ls-tree HEAD` during initialization, so it
 # needs a git repo even when individual targets disable caching. .dockerignore
 # omits the real .git, so seed a throwaway repo with a single commit here.
-RUN git -c init.defaultBranch=master init -q \
+# Temporarily gitignore locale/ to avoid hash-object failures
+RUN echo "locale/" >> .gitignore \
+    && git -c init.defaultBranch=master init -q \
     && git -c user.email=build@docker -c user.name=docker-build add -A \
-    && git -c user.email=build@docker -c user.name=docker-build commit -qm build
+    && git -c user.email=build@docker -c user.name=docker-build commit -qm build \
+    && git restore .gitignore
 
 RUN yarn build:server
 
