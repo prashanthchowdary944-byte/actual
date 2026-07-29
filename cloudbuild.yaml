@@ -3,22 +3,22 @@ steps:
   - name: 'gcr.io/cloud-builders/docker'
     args: [
       'build',
-      '-t', '${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO_NAME}/actual-e2e:${SHORT_SHA}',
-      '-t', '${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO_NAME}/actual-e2e:latest',
+      '-t', 'us-central1-docker.pkg.dev/$PROJECT_ID/actual-docker/actual-e2e:$SHORT_SHA',
+      '-t', 'us-central1-docker.pkg.dev/$PROJECT_ID/actual-docker/actual-e2e:latest',
       '-f', 'sync-server.Dockerfile',
       '.'
     ]
 
   # Step 2: Push image to Artifact Registry
   - name: 'gcr.io/cloud-builders/docker'
-    args: ['push', '${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO_NAME}/actual-e2e:${SHORT_SHA}']
+    args: ['push', 'us-central1-docker.pkg.dev/$PROJECT_ID/actual-docker/actual-e2e:$SHORT_SHA']
 
   # Step 3: Deploy to Cloud Run
   - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
     entrypoint: 'gcloud'
     args: [
       'run', 'deploy', 'actual-e2e-test',
-      '--image', '${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO_NAME}/actual-e2e:${SHORT_SHA}',
+      '--image', 'us-central1-docker.pkg.dev/$PROJECT_ID/actual-docker/actual-e2e:$SHORT_SHA',
       '--region', 'us-central1',
       '--platform', 'managed',
       '--allow-unauthenticated',
@@ -28,12 +28,8 @@ steps:
       '--min-instances', '0',
       '--max-instances', '10',
       '--set-env-vars', 'NODE_ENV=production',
-      '--project', '${PROJECT_ID}'
+      '--project', '$PROJECT_ID'
     ]
-
-substitutions:
-  _REGION: us-central1
-  _REPO_NAME: actual-docker
 
 options:
   logging: CLOUD_LOGGING_ONLY
